@@ -7,6 +7,8 @@ Writing coach, coder, researcher, tutor, game developer, video maker... or build
 
 ## Install
 
+**In your terminal** (open the Terminal app and paste):
+
 **With Homebrew**
 
 Don't have Homebrew yet? Install it first (skip this if you do):
