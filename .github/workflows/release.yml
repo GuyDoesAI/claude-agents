@@ -1,0 +1,31 @@
+name: Release
+# Push a tag like v1.0.1 and this builds Claude Agents for Apple Silicon and Intel and attaches them to a GitHub release.
+# (scripts/release.sh does the same from your own Mac and also updates the Homebrew tap.)
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - name: Apple Silicon build
+        run: bash scripts/build.sh --zip --dmg
+      - name: Intel build
+        run: |
+          VER=$(node -p "require('./node_modules/electron/package.json').version")
+          mkdir x64 && cd x64 && echo '{"name":"x","version":"1.0.0","private":true}' > package.json
+          npm_config_arch=x64 npm install "electron@$VER" --no-audit --no-fund
+          npm_config_arch=x64 electron_config_arch=x64 node node_modules/electron/install.js
+          cd ..
+          ELECTRON_APP="$PWD/x64/node_modules/electron/dist/Electron.app" bash scripts/build.sh --zip --dmg
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.zip
+            dist/*.dmg

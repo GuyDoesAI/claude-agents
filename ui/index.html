@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; font-src 'self'">
+<title>Claude Agents</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark" data-density="comfortable" data-motion="full">
+<div id="app">
+  <aside id="sidebar">
+    <div id="side-grip" title="Drag to make the sidebar wider or narrower. Double-click to reset."></div>
+    <div class="drag-strip"></div>
+    <div class="side-head"><span class="brand">Agents</span><button id="btn-collapse" class="icon-btn" title="Hide sidebar (⌘B)">‹</button></div>
+    <nav id="agent-list"></nav>
+    <div id="usage" hidden></div>
+    <div class="side-foot">
+      <button id="btn-add" class="side-btn"><span class="plus">+</span><span class="lbl">Add agent</span></button>
+      <button id="btn-gallery" class="side-btn" title="Ready-made agents"><span class="plus">▦</span><span class="lbl">Templates</span></button>
+      <button id="btn-settings" class="side-btn" title="Settings (⌘,)"><span class="plus">⚙︎</span><span class="lbl">Settings</span></button>
+    </div>
+  </aside>
+
+  <main id="main">
+    <header id="top" class="drag">
+      <button id="btn-expand" class="icon-btn no-drag" title="Show sidebar (⌘B)">›</button>
+      <div id="top-agent" class="no-drag"></div>
+      <div class="spacer"></div>
+      <button id="btn-stop" class="pill no-drag" hidden>Stop</button>
+      <button id="btn-clear" class="pill ghost no-drag" title="New conversation (⇧⌘N)">New chat</button>
+      <button id="btn-edit" class="pill ghost no-drag" title="Edit this agent (⌘E)">Edit</button>
+    </header>
+    <div id="banner" hidden></div>
+    <section id="chat"><div id="recs"></div><div id="messages"></div></section>
+    <footer id="composer">
+      <div id="slash" hidden></div>
+      <div id="attached"></div>
+      <div class="box">
+        <button id="btn-plus" class="plus-btn" title="Add a folder, file or image">+</button>
+        <textarea id="input" rows="1" placeholder="Message…" spellcheck="true"></textarea>
+        <button id="btn-mic" class="mic-btn" title="Dictate (⌘⇧D)" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+        <button id="btn-send" class="send" title="Send (↵)">↑</button>
+      </div>
+      <div class="hint"><div class="pickers"><button id="pick-model" class="pk"></button><button id="pick-effort" class="pk"></button><button id="hint-cwd" class="pk quiet" title="The folder this agent works in"></button></div><span class="keys">↵ send · ⇧↵ new line · / commands</span></div>
+    </footer>
+
+    <section id="settings" aria-hidden="true">
+      <div class="set-wrap">
+        <nav class="set-nav drag">
+          <div class="set-title">Settings</div>
+          <div class="navh">Your stuff</div>
+          <button data-tab="agents" class="active">Agents</button>
+          <button data-tab="chats">Chats &amp; storage</button>
+          <button data-tab="addons">Add-ons</button>
+          <div class="navh">Account</div>
+          <button data-tab="account">Account &amp; usage</button>
+          <button data-tab="safety">Safety</button>
+          <div class="navh">Look &amp; feel</div>
+          <button data-tab="appearance">Appearance</button>
+          <button data-tab="keys">Shortcuts</button>
+          <div class="navh">More</div>
+          <button data-tab="advanced">Advanced</button>
+          <div class="spacer"></div>
+          <button id="set-close" class="close-btn">Done</button>
+        </nav>
+        <div class="set-body" id="set-body"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="palette" hidden><div class="pal-card"><input id="pal-input" placeholder="Switch to an agent…" spellcheck="false"><div id="pal-list"></div></div></div>
+<div id="modal" hidden><div class="modal-card"><h3 id="modal-title"></h3><p id="modal-text"></p><div class="modal-actions"><button id="modal-cancel" class="pill ghost">Cancel</button><button id="modal-ok" class="pill danger">Delete</button></div></div></div>
+<div id="welcome" hidden><div class="w-card"></div></div>
+<div id="setup" hidden><div class="setup-card"></div></div>
+<div id="addons" hidden><div class="addons-card"></div></div>
+<div id="gallery" hidden><div class="addons-card"></div></div>
+<div id="history" hidden><div class="addons-card"></div></div>
+<div id="pop" hidden></div>
+<div id="toast"></div>
+<script src="markdown.js"></script>
+<script src="app.js"></script>
+<script src="voice.js"></script>
+<script src="gallery.js"></script>
+<script src="welcome.js"></script>
+</body>
+</html>

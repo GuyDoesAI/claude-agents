@@ -1,0 +1,11 @@
+{
+  "name": "claude-agents",
+  "productName": "Claude Agents",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Several named, customizable agents on top of Claude Code",
+  "main": "src/main.js",
+  "scripts": { "start": "electron .", "build": "bash scripts/build.sh", "install-app": "bash scripts/build.sh --install", "dmg": "bash scripts/build.sh --dmg" },
+  "devDependencies": { "electron": "^45.6.1" }
+}

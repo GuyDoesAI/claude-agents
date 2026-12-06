@@ -1,0 +1,5 @@
+{
+ "name": "claude-agents-code-reviewer",
+ "version": "1.0.0",
+ "description": "Skills for the code-reviewer template"
+}

@@ -1,0 +1,5 @@
+{
+ "name": "claude-agents-bug-hunter",
+ "version": "1.0.0",
+ "description": "Skills for the bug-hunter template"
+}
