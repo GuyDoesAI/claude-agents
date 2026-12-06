@@ -7,7 +7,14 @@ Writing coach, coder, researcher, tutor, game developer, video maker... or build
 
 ## Install
 
-**Homebrew** (easiest, no warnings):
+**With Homebrew**
+
+Don't have Homebrew yet? Install it first (skip this if you do):
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+Then install Claude Agents:
 ```bash
 brew install --cask GuyDoesAI/tap/claude-agents
 ```
